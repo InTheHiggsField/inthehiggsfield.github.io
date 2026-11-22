@@ -45,6 +45,7 @@ export const projects: Project[] = [
     tech: ['Python', 'REST API', 'Riot Games API'],
     status: 'wip',
     repo: 'https://github.com/InTheHiggsField/League_Data_App',
+    demo: 'https://inthehiggsfield.github.io/League_Data_App/',
   },
   {
     name: 'QuantA&M Website',

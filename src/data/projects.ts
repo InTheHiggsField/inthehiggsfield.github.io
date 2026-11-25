@@ -14,6 +14,10 @@ export interface Project {
   status: Status;
   repo?: string;
   demo?: string;
+  /** Link to download an app build (e.g. an Android APK). */
+  download?: string;
+  /** Button text for the download link. */
+  downloadLabel?: string;
   /** Featured projects get the large card at the top. */
   featured?: boolean;
 }
@@ -33,6 +37,44 @@ export const projects: Project[] = [
     repo: 'https://github.com/InTheHiggsField/Eve-Market-Predictor',
     demo: 'https://inthehiggsfield.github.io/Eve-Market-Predictor/index.html',
     featured: true,
+  },
+  {
+    name: 'Worker Ant',
+    summary: 'A one-stop scheduling and productivity app that syncs with Outlook and Google.',
+    details: [
+      'Create scheduled and unscheduled tasks in one place, linked to your Outlook and Google calendars.',
+      'Includes a doomscroll blocker to keep you off endless feeds while you have work to do.',
+      'Reactive mode watches your schedule and stops doomscrolling whenever you are supposed to be working on something.',
+    ],
+    tech: ['Android', 'Microsoft Outlook', 'Google Calendar'],
+    status: 'live',
+    repo: 'https://github.com/InTheHiggsField/Worker_Ant',
+    download: 'https://drive.google.com/file/d/18RSy92XBHqiRHjpEs7HEgoaqbSHGvNJ3/view?usp=drive_link',
+    downloadLabel: 'Android download',
+  },
+  {
+    name: 'NFL Pro Spectre',
+    summary: 'A market-forward NFL stats app that shows which players are truly worth their contracts.',
+    details: [
+      'Combines player stats, career history, and market value into evaluation metrics for every player.',
+      'Flags who is overperforming or underperforming relative to their contract and cap hit.',
+      'Covers every player, team, and season since 1999, with contract data and projections.',
+    ],
+    tech: ['Data analysis', 'Sports analytics', 'GitHub Pages'],
+    status: 'live',
+    demo: 'https://inthehiggsfield.github.io/NFL-Pro-Spectre/',
+  },
+  {
+    name: 'MLB Pro Spectre',
+    summary: 'A market-forward MLB stats app that shows which players are truly worth their contracts.',
+    details: [
+      'Combines player stats, career history, and market value into evaluation metrics for every player.',
+      'Flags who is overperforming or underperforming relative to their contract.',
+      'Season, team, and leaderboard views plus a value portal and predictions.',
+    ],
+    tech: ['Data analysis', 'Sports analytics', 'GitHub Pages'],
+    status: 'live',
+    demo: 'https://inthehiggsfield.github.io/MLB-Pro-Spectre/',
   },
   {
     name: 'League_Data_App',

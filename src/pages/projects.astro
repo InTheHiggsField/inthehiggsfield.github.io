@@ -53,6 +53,11 @@ const rest = projects.filter((p) => !p.featured);
                   View source
                 </a>
               )}
+              {p.download && (
+                <a class="btn" href={p.download} rel="noopener">
+                  {p.downloadLabel ?? 'Download'} ↓
+                </a>
+              )}
             </div>
           </div>
         </article>
@@ -75,6 +80,7 @@ const rest = projects.filter((p) => !p.featured);
               </ul>
               <div class="links">
                 {p.demo && <a class="btn" href={p.demo} rel="noopener">Live ↗</a>}
+                {p.download && <a class="btn" href={p.download} rel="noopener">{p.downloadLabel ?? 'Download'} ↓</a>}
                 {p.repo && <a class="btn btn--magenta" href={p.repo} rel="noopener">Source</a>}
               </div>
             </article>

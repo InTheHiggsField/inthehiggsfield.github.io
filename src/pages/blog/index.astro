@@ -14,27 +14,44 @@ const fmt = (d: Date) => d.toISOString().slice(0, 10);
     <p>Personal essays. Long-form, occasionally unhinged, always honest.</p>
   </PageHeader>
   <section class="container">
-    <ol class="posts">
-      {
-        posts.map((p) => (
-          <li>
-            <a class="post panel" href={`/blog/${p.id}/`}>
-              <time datetime={p.data.pubDate.toISOString()} class="post__date">{fmt(p.data.pubDate)}</time>
-              <h2 class="post__title">{p.data.title}</h2>
-              <p class="post__desc">{p.data.description}</p>
-              <span class="post__tags">
-                {p.data.tags.map((t) => <span class="tag">{t}</span>)}
-                {p.data.draft && <span class="tag tag--yellow">draft</span>}
-              </span>
-            </a>
-          </li>
-        ))
-      }
-    </ol>
+    {
+      posts.length === 0 ? (
+        <div class="panel empty">
+          <p class="empty__status">NO TRANSMISSIONS FOUND</p>
+          <p class="empty__text">There are no blog posts right now. Please check back later.</p>
+        </div>
+      ) : (
+        <ol class="posts">
+          {posts.map((p) => (
+            <li>
+              <a class="post panel" href={`/blog/${p.id}/`}>
+                <time datetime={p.data.pubDate.toISOString()} class="post__date">{fmt(p.data.pubDate)}</time>
+                <h2 class="post__title">{p.data.title}</h2>
+                <p class="post__desc">{p.data.description}</p>
+                <span class="post__tags">
+                  {p.data.tags.map((t) => <span class="tag">{t}</span>)}
+                  {p.data.draft && <span class="tag tag--yellow">draft</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      )
+    }
   </section>
 </Base>
 
 <style>
+  .empty__status {
+    margin: 0 0 8px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.18em;
+    color: var(--neon-yellow);
+  }
+  .empty__text {
+    margin: 0;
+    color: var(--text-muted);
+  }
   .posts {
     list-style: none;
     margin: 0;

@@ -14,7 +14,25 @@ const year = new Date().getFullYear();
       <li><a href="/Johnathan_Shirley_Resume.pdf">Resume</a></li>
     </ul>
   </div>
+  <p class="container footer__cipher" data-footer-cipher></p>
 </footer>
+
+<script>
+  import { daysBetween, shiftForDay, encryptLeft } from '../lib/caesar';
+
+  const MESSAGE =
+    'If you are a Cyber Security Recruiter please consider me for an internship position';
+  // The day the cycle counts from: 17 January 2000. Months count from 0 in JavaScript.
+  const START = new Date(2000, 0, 17);
+
+  // This event fires on first load and on every page change (the site uses ClientRouter).
+  document.addEventListener('astro:page-load', () => {
+    const el = document.querySelector<HTMLElement>('[data-footer-cipher]');
+    if (!el) return;
+    const shift = shiftForDay(daysBetween(START, new Date()));
+    el.textContent = encryptLeft(MESSAGE, shift);
+  });
+</script>
 
 <style>
   .site-footer {
@@ -46,5 +64,13 @@ const year = new Date().getFullYear();
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  .footer__cipher {
+    margin-block: 0;
+    padding-bottom: 24px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--neon-green);
+    overflow-wrap: anywhere;
   }
 </style>
